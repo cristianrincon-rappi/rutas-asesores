@@ -656,6 +656,7 @@ $('#bExport').addEventListener('click', () => {
 /* ---------- arranque: ?a=nombre.apellido abre directo la ruta ---------- */
 function boot(params) {
   renderAgents();
+  if (params && params.panel != null) { show('vAdmin'); loadAdmin(); return; }
   const want = (params && params.a) || '';
   const pick = want ? DATA.find(a => a.email.split('@')[0] === want || a.email === want) : null;
   const saved = LS.get('agente', '');
