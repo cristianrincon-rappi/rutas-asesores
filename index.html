@@ -151,6 +151,33 @@ tbody tr:hover{background:var(--surface-2)}
 .linkbtn{background:none;border:0;color:var(--muted);text-decoration:underline;text-underline-offset:3px;font-size:.85rem;padding:8px}
 .toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;font-size:.9rem;z-index:20;max-width:calc(100% - 32px);box-shadow:var(--shadow-lg)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Celular: ninguna columna puede ser más ancha que la pantalla, aunque el teléfono use letra grande */
+.top,.body,.sec,.panel,.list,.hero{grid-template-columns:minmax(0,1fr)}
+.top .who>div{flex:1}
+.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kpi{min-width:0}
+.kpi span{overflow-wrap:anywhere;letter-spacing:.03em}
+.filters{display:flex;flex-wrap:wrap;width:100%;max-width:460px}
+.filters button{flex:1 1 auto;white-space:nowrap}
+.maps .btn{flex:1 1 auto}
+@media (max-width:560px){
+  .wrap{padding-top:14px}
+  .top{padding:14px;gap:12px}
+  h1{font-size:1.3rem}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi{padding:8px 10px}
+  .kpi b{font-size:1.2rem}
+  .kpi span{font-size:.68rem}
+  .filters button{padding:6px 8px;font-size:.8rem}
+  .top .who .btn{min-height:38px;padding:6px 12px;font-size:.86rem}
+  .head{grid-template-columns:36px minmax(0,1fr) auto;gap:12px;padding:12px}
+  .num{width:36px;height:36px;font-size:.92rem}
+  .sec{padding:14px 12px}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .actions{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .actions .btn{padding:10px 8px;font-size:.88rem}
+  .photo .btn{flex:1 1 auto}
+}
 </style>
 </head>
 <body>
@@ -520,7 +547,7 @@ function stopCard(s) {
 
   btns.push(h('button', { class: 'btn pos', type: 'button', onclick: () => save('Positivo') }, ...ico('ok', 'Contacto positivo')));
   btns.push(h('button', { class: 'btn neg', type: 'button', onclick: () => save('Negativo') }, ...ico('no', 'Contacto negativo')));
-  btns.push(h('button', { class: 'btn wide', type: 'button', onclick: () => save(null) }, ...ico('save', 'Guardar sin cambiar el resultado')));
+  btns.push(h('button', { class: 'btn wide', type: 'button', onclick: () => save(null) }, ...ico('save', 'Guardar datos')));
 
   const maps = safeUrl(s.maps);
   const sec = (title, ...kids) => h('section', { class: 'sec' }, h('h4', {}, title), ...kids);
